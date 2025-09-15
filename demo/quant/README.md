@@ -29,3 +29,50 @@ operations from the standard ONNX opset.
 onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx inline-qonnx streamline checker verify
 netron --browse out.onnx
 ```
+
+# tensorrt so wie sonst bei qonnx brevitas export verwenden: 
+python test_tensorrt.py
+funktioniert mit 
+onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx
+onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx inline-qonnx streamline
+
+ohne streamline: gibt fehler aus, aber trifft trotzdem vorhersage
+
+
+
+# tensorrt als execution provider bei qonnx brevitas export verwenden: funktioniert nach streamline:
+
+onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx
+onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx inline-qonnx streamline
+
+Applied 1 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 5 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 7 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 2 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 3 of general pattern rewrite rules.
+Applied 3 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+Applied 1 of general pattern rewrite rules.
+
+(.venv) hanna@ceg-420:~/git/onnx-passes/demo/quant$ python test_tensorrt_execution_provider.py
+['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+Session created successfully!
+
+
+
+
+
+
+
+# alle pfade setzen:
+export LD_LIBRARY_PATH=$HOME/.local/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:\
+$HOME/.local/lib/python3.10/site-packages/nvidia/cublas/lib:\
+$HOME/.local/lib/python3.10/site-packages/nvidia/cudnn/lib:\
+$HOME/.local/lib/python3.10/site-packages/nvidia/cufft/lib:\
+$HOME/.local/lib/python3.10/site-packages/tensorrt_libs:\
+$LD_LIBRARY_PATH
