@@ -20,6 +20,10 @@ shape_inference: { }
 onnxruntime:
   # Execution providers for accelerated inference
   providers:
+    # - - TensorrtExecutionProvider # funktioniert nicht, da Fehler beim laden kommt
+    #   - { }
+    - - CUDAExecutionProvider
+      - { }
     - - CPUExecutionProvider
       - { }
   # Produce a full execution context dump

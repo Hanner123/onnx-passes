@@ -36,7 +36,7 @@ funktioniert mit
 onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx
 onnx-passes -c cfg.yaml -o out.onnx model.onnx import-qonnx inline-qonnx streamline
 
-ohne streamline: gibt fehler aus, aber trifft trotzdem vorhersage
+ohne streamline: funktioniert auch, nur input/output name muss geändert werden
 
 
 
@@ -63,16 +63,26 @@ Applied 1 of general pattern rewrite rules.
 ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
 Session created successfully!
 
+ohne streamline: gibt fehler aus, trifft keine Vorhersage - ONNX-Modell nicht mit dem TensorRT Execution Provider kompatibel
+
+cfg eintragen
+
+
+# CUDAExecutionProvider funktioniert
+mit und ohne Streamline ohne Fehler
 
 
 
-
+# Vergleiche Tensorrt mit Tensorrt als Execution Prtovider - Mit Throughput etc??
+c
 
 
 # alle pfade setzen:
-export LD_LIBRARY_PATH=$HOME/.local/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:\
+export LD_LIBRARY_PATH=$HOME/.local/lib/python3.10/site-packages/nvidia/cuda_nvrtc/lib:\
+$HOME/.local/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:\
 $HOME/.local/lib/python3.10/site-packages/nvidia/cublas/lib:\
 $HOME/.local/lib/python3.10/site-packages/nvidia/cudnn/lib:\
 $HOME/.local/lib/python3.10/site-packages/nvidia/cufft/lib:\
 $HOME/.local/lib/python3.10/site-packages/tensorrt_libs:\
 $LD_LIBRARY_PATH
+

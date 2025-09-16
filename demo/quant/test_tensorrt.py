@@ -12,6 +12,9 @@ input_shape = (1, 3, 4, 7)  # anpassen an dein Modell
 input_name = "global_input_0"
 output_name = "global_output_0"  # oder "logits", je nach Modell
 
+input_name = "x.17"
+output_name = "5"
+
 # ==== LOAD ENGINE ====
 TRT_LOGGER = trt.Logger(trt.Logger.WARNING)
 builder = trt.Builder(TRT_LOGGER)
@@ -44,13 +47,13 @@ context = engine.create_execution_context()
 input_shape = (1, 3, 4, 7)
 host_input = np.random.rand(*input_shape).astype(np.float32)
 device_input = cuda.mem_alloc(host_input.nbytes)
-context.set_tensor_address("global_input_0", int(device_input))
+context.set_tensor_address(input_name, int(device_input))
 
 
 output_shape = (1, 3, 4, 7)
 host_output = np.empty(output_shape, dtype=np.float32)
 device_output = cuda.mem_alloc(host_output.nbytes)
-context.set_tensor_address("global_output_0", int(device_output))
+context.set_tensor_address(output_name, int(device_output))
 
 
 cuda.memcpy_htod(device_input, host_input)
